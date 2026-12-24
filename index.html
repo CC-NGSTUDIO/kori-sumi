@@ -17,48 +17,21 @@
 <link rel="preload" href="assets/fontes/mplus1-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css?v=8">
 <script src="app.js?v=4" defer></script>
+<script>document.documentElement.classList.add("cg-on")</script>
 <style id="cg-estilo">
-.cg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:var(--cg-texto);overflow:hidden;--m:clamp(20px,5vw,56px)}
-html:not(.cg-on) .cg{display:none}
-html.cg-on .barra-marca .logo{opacity:0}
-.cg-fundo{position:absolute;inset:0;background:var(--cg-fundo);clip-path:inset(0 0 0 0);transition:clip-path .85s cubic-bezier(.76,0,.24,1) .12s}
-.cg-giga{position:absolute;top:50%;left:0;white-space:nowrap;font:800 clamp(130px,27vw,440px)/1 var(--cg-titulo);text-transform:uppercase;letter-spacing:-.02em;color:color-mix(in srgb,var(--cg-texto) 7%,transparent);transform:translate(12vw,-50%);animation:cg-giga 4.5s linear both;pointer-events:none;transition:opacity .35s}
-@keyframes cg-giga{to{transform:translate(-45%,-50%)}}
-.cg.fora .cg-giga{opacity:0}
-.cg-palco{position:relative;width:min(900px,94vw);height:min(560px,70svh);display:grid;place-items:center}
-.cg-palco>*{grid-area:1/1}
-.cg-cena{position:relative;width:100%;height:100%;display:grid;place-items:center;pointer-events:none;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1)}
-.cg-cena>*{grid-area:1/1}
-.cg-logo{position:relative;z-index:3;display:block;height:var(--cg-h);width:auto;max-width:86vw;object-fit:contain;transition:transform .9s cubic-bezier(.76,0,.24,1),filter .6s}
-.cg-info{position:absolute;left:var(--m);right:var(--m);bottom:clamp(18px,5svh,44px);display:flex;align-items:center;gap:14px;font:600 10.5px/1 var(--cg-fonte);letter-spacing:.2em;text-transform:uppercase;transition:opacity .3s}
-.cg-barra{flex:1;height:1px;background:color-mix(in srgb,var(--cg-texto) 16%,transparent);overflow:hidden}
-.cg-barra i{display:block;height:100%;background:var(--cg-acento);transform-origin:left;transform:scaleX(0)}
-.cg-num{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
-.cg.fora{pointer-events:none}
-.cg.fora .cg-fundo{clip-path:inset(100% 0 0 0)}
-.cg.fora .cg-info{opacity:0}
-.cg.fora .cg-cena{opacity:0;transform:scale(.94)}
-.cg-linha{position:fixed;z-index:2147483001;height:1px;margin-top:-.5px;background:var(--cg-linha,currentColor);transform-origin:left;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.cg-cena,.cg-giga{display:none}.cg-logo,.cg-logo *{animation:none!important;clip-path:none!important;filter:none!important}.cg-fundo,.cg-logo{transition:opacity .4s}.cg.fora .cg-fundo,.cg.fora .cg-logo{clip-path:none;opacity:0}}
-
-@property --k{syntax:"<angle>";inherits:false;initial-value:0deg}
-.cg-giga{font-weight:300;text-transform:none}
-.k-cena{display:grid;place-items:center}
-.k-cena>*{grid-area:1/1}
-.k-enso{width:min(74vmin,540px);-webkit-mask:conic-gradient(from 100deg,#000 var(--k),transparent calc(var(--k) + 14deg));mask:conic-gradient(from 100deg,#000 var(--k),transparent calc(var(--k) + 14deg));animation:k-gesto 1.25s cubic-bezier(.6,.05,.2,1) .15s both,k-assenta .7s cubic-bezier(.16,1,.3,1) 1.35s both}
-@keyframes k-gesto{to{--k:360deg}}
-@keyframes k-assenta{0%{transform:rotate(-8deg) scale(1.04)}to{transform:none}}
-.k-gota{width:16px;height:16px;border-radius:50%;background:var(--terra-clara);animation:k-gota .55s cubic-bezier(.55,0,1,.45) .95s both}
-@keyframes k-gota{0%{opacity:0;transform:translateY(-34vmin) scale(.6,1.3)}20%{opacity:1}80%{transform:none}100%{opacity:0;transform:scale(5,.2)}}
-.k-logo{height:auto!important;width:min(58vmin,420px);animation:k-logo .8s cubic-bezier(.16,1,.3,1) 1.42s both}
-@keyframes k-logo{from{opacity:0;clip-path:inset(0 50% 0 50%)}to{opacity:1;clip-path:inset(-5% 0 -5% 0)}}
+html.cg-on{overflow:hidden;scrollbar-gutter:stable}
+.abertura{position:fixed;inset:0;z-index:2147483000}
+html:not(.cg-on) .abertura{display:none}
+.abertura svg{width:100%;height:100%;display:block}
+.abertura:not(:has(svg)){background:#161413}
+.abertura button{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#161413;color:#EFEEEB;font:inherit;font-size:14px;cursor:pointer}
 </style>
-<script src="carregando.js?v=4"></script>
 <!-- cookies:inicio --><link rel="stylesheet" href="cookies.css?v=2"><style>:root{--ck-fundo:#211E1C;--ck-texto:#EFEEEB;--ck-suave:#B9B3AD;--ck-acento:#B94D26;--ck-acento-texto:#fff;--ck-linha:rgb(239 238 235 / .16);--ck-raio:24px;--ck-titulo:"M PLUS 1", system-ui, sans-serif;--ck-fonte:"M PLUS 1", system-ui, sans-serif}</style><script src="cookies-config.js?v=2" defer></script><script src="cookies.js?v=2" defer></script><!-- cookies:fim -->
 <!-- rolagem:inicio --><script src="rolagem.js?v=1" defer></script><!-- rolagem:fim -->
 </head>
 <body>
-<div class="cg" id="carregando" aria-hidden="true" data-alvo=".barra-marca .logo" data-menu=".barra-nav > a, .barra > .btn-ava--barra, .barra > .so-cel" data-min="2400" style="--cg-titulo:var(--texto);--cg-fundo:var(--carvao);--cg-texto:var(--neve);--cg-acento:var(--terra-clara);--cg-linha:var(--terra-clara);--cg-fonte:var(--texto);--cg-h:auto"><div class="cg-fundo"></div><span class="cg-giga">Sushi</span><div class="cg-palco"><div class="cg-cena"><div class="k-cena"><img class="k-enso" src="assets/marca/enso.svg" alt=""><i class="k-gota"></i></div></div><img class="cg-logo k-logo" src="assets/marca/logo-clara.svg" width="848" height="178" alt=""></div><div class="cg-info"><span>Carregando</span><span class="cg-barra"><i></i></span><span class="cg-num">0%</span></div></div>
+<div class="abertura" id="carregando" role="dialog" aria-label="Abertura da Kōri &amp; Sumi"><button type="button">Pular abertura</button></div>
+<script src="abertura.js?v=1" onerror="document.getElementById('carregando').remove();document.documentElement.classList.remove('cg-on')"></script>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="barra">
