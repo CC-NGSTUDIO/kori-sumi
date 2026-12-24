@@ -66,14 +66,14 @@
   desenha(0);
   if (location.search.includes("qa-abertura")) { window.__abertura = desenha; return; } // conferência quadro a quadro
   setTimeout(sair, 8000); // nenhuma falha pode prender a página
-  let folga = 0;
+  let t = 0, antes = 0;
   const passo = (agora) => {
     if (saiu) return;
-    let t = (agora - inicio) / 1000 - folga;
-    if (t > espera && !pronto && agora - inicio < 6000) { folga += t - espera; t = espera; } // segura no emblema até o site carregar
+    t += Math.min(.05, (agora - antes) / 1000); antes = agora;                  // se o navegador engasgar, a cena espera em vez de pular
+    if (t > espera && !pronto && agora - inicio < 6000) t = Math.min(t, espera); // segura no emblema até o site carregar
     if (t >= fim) return sair();
     desenha(t); requestAnimationFrame(passo);
   };
   const logo = new Image(); logo.src = "assets/marca/logo-clara.svg"; // o relógio só começa com a primeira logo na tela
-  Promise.race([logo.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => requestAnimationFrame((a) => { inicio = a; passo(a); }));
+  Promise.race([logo.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => requestAnimationFrame((a) => { inicio = antes = a; passo(a); }));
 })();
